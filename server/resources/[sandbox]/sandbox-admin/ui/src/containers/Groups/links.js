@@ -44,12 +44,19 @@ const staff = [
     path: "/doorlocks",
     exact: true,
   },
+  {
+    name: "logs",
+    icon: ["fas", "file-lines"],
+    label: "Logs",
+    path: "/logs",
+    exact: true,
+  },
   // {
-  // 	name: 'current-vehicle',
-  // 	icon: ['fas', 'car-side'],
-  // 	label: 'Current Vehicle',
-  // 	path: '/current-vehicle',
-  // 	exact:  true,
+  //     name: 'current-vehicle',
+  //     icon: ['fas', 'car-side'],
+  //     label: 'Current Vehicle',
+  //     path: '/current-vehicle',
+  //     exact:  true,
   // }
 ];
 
@@ -101,6 +108,41 @@ const admin = [
     icon: ["fas", "door-closed"],
     label: "Doorlocks",
     path: "/doorlocks",
+    exact: true,
+  },
+  {
+    name: "server-config",
+    icon: ["fas", "server"],
+    label: "Server Config",
+    path: "/server-config",
+    exact: true,
+  },
+  {
+    name: "resources",
+    icon: ["fas", "box"],
+    label: "Resources",
+    path: "/resources",
+    exact: true,
+  },
+  {
+    name: "logs",
+    icon: ["fas", "file-lines"],
+    label: "Logs & Monitoring",
+    path: "/logs",
+    exact: true,
+  },
+  {
+    name: "bans",
+    icon: ["fas", "ban"],
+    label: "Ban Management",
+    path: "/bans",
+    exact: true,
+  },
+  {
+    name: "commands",
+    icon: ["fas", "terminal"],
+    label: "Commands",
+    path: "/commands",
     exact: true,
   },
 ];

@@ -632,4 +632,212 @@ function RegisterCallbacks()
             cb(false)
         end
     end)
+
+    exports["sandbox-base"]:RegisterServerCallback('GetServerConfig', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() then
+            cb({
+                serverName = GetConvar('sv_hostname', 'FiveM Server'),
+                maxPlayers = GetConvarInt('sv_maxclients', 64),
+                queueEnabled = true,
+                whitelistEnabled = false,
+            })
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('UpdateServerConfig', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() then
+            exports['sandbox-base']:LoggerWarn(
+                "Admin",
+                string.format(
+                    "%s [%s] Updated Server Configuration",
+                    player:GetData("Name"),
+                    player:GetData("AccountID")
+                ),
+                {
+                    console = true,
+                    file = false,
+                    database = true,
+                    discord = {
+                        embed = true,
+                        type = "error",
+                        webhook = GetConvar("discord_admin_webhook", ''),
+                    },
+                }
+            )
+            cb({ success = true })
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('GetResourceList', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() then
+            local resources = {}
+            local numResources = GetNumResources()
+            
+            for i = 0, numResources - 1 do
+                local resName = GetResourceByFindIndex(i)
+                if resName then
+                    table.insert(resources, {
+                        name = resName,
+                        state = GetResourceState(resName),
+                        type = 'Script',
+                    })
+                end
+            end
+            
+            cb(resources)
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('ResourceAction', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() and data.resource and data.action then
+            local action = data.action
+            local resource = data.resource
+            
+            exports['sandbox-base']:LoggerWarn(
+                "Admin",
+                string.format(
+                    "%s [%s] %s resource: %s",
+                    player:GetData("Name"),
+                    player:GetData("AccountID"),
+                    string.upper(action),
+                    resource
+                ),
+                {
+                    console = true,
+                    file = false,
+                    database = true,
+                    discord = {
+                        embed = true,
+                        type = "error",
+                        webhook = GetConvar("discord_admin_webhook", ''),
+                    },
+                }
+            )
+
+            if action == 'start' then
+                StartResource(resource)
+            elseif action == 'stop' then
+                StopResource(resource)
+            elseif action == 'restart' then
+                StopResource(resource)
+                Wait(500)
+                StartResource(resource)
+            end
+            
+            cb({ success = true })
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('GetServerLogs', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsStaff() then
+            local logs = {}
+            cb(logs)
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('GetBanList', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() then
+            MySQL.Async.fetchAll('SELECT * FROM punishments WHERE Type = @type ORDER BY Timestamp DESC LIMIT 100', {
+                ['@type'] = 'ban'
+            }, function(results)
+                if results then
+                    for k, v in ipairs(results) do
+                        v.timestamp = v.Timestamp
+                        v.length = v.Length
+                        v.reason = v.Reason
+                        v.bannedBy = v.Admin
+                        v.identifier = v.Identifier
+                        v.name = v.Name
+                    end
+                    cb(results)
+                else
+                    cb({})
+                end
+            end)
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('UnbanPlayer', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() and data.banId then
+            exports['sandbox-base']:LoggerWarn(
+                "Admin",
+                string.format(
+                    "%s [%s] Unbanned player (Ban ID: %s)",
+                    player:GetData("Name"),
+                    player:GetData("AccountID"),
+                    data.banId
+                ),
+                {
+                    console = true,
+                    file = false,
+                    database = true,
+                    discord = {
+                        embed = true,
+                        type = "error",
+                        webhook = GetConvar("discord_admin_webhook", ''),
+                    },
+                }
+            )
+            
+            MySQL.Async.execute('DELETE FROM punishments WHERE _id = @id', {
+                ['@id'] = data.banId
+            }, function(affectedRows)
+                cb({ success = affectedRows > 0 })
+            end)
+        else
+            cb(false)
+        end
+    end)
+
+    exports["sandbox-base"]:RegisterServerCallback('ExecuteCommand', function(source, data, cb)
+        local player = exports['sandbox-base']:FetchSource(source)
+        if player and player.Permissions:IsAdmin() and data.command then
+            exports['sandbox-base']:LoggerWarn(
+                "Admin",
+                string.format(
+                    "%s [%s] Executed command: %s",
+                    player:GetData("Name"),
+                    player:GetData("AccountID"),
+                    data.command
+                ),
+                {
+                    console = true,
+                    file = false,
+                    database = true,
+                    discord = {
+                        embed = true,
+                        type = "error",
+                        webhook = GetConvar("discord_admin_webhook", ''),
+                    },
+                }
+            )
+            
+            ExecuteCommand(data.command)
+            cb({ 
+                success = true,
+                output = string.format("Executed: %s", data.command)
+            })
+        else
+            cb(false)
+        end
+    end)
 end

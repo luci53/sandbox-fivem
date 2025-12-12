@@ -8,79 +8,89 @@ import links from './links';
 import { Navbar, Modal } from '../../components';
 
 import {
-	Error,
-	Dashboard,
-	Players,
-	DisconnectedPlayers,
-	PlayerView,
-	CurrentVehicle,
-	Vehicles,
-	VehicleView,
-	Characters,
-	Doorlocks,
-	DoorlockView,
+    Error,
+    Dashboard,
+    Players,
+    DisconnectedPlayers,
+    PlayerView,
+    CurrentVehicle,
+    Vehicles,
+    VehicleView,
+    Characters,
+    Doorlocks,
+    DoorlockView,
+    ServerConfig,
+    Resources,
+    Logs,
+    Bans,
+    Commands,
 } from '../../pages';
 
 import Titlebar from '../../components/Titlebar';
 
 const useStyles = makeStyles((theme) => ({
-	container: {
-		height: '100%',
-	},
-	wrapper: {
-		height: '100%',
-	},
-	content: {
-		height: '97%',
-		overflowY: 'auto',
-		overflowX: 'hidden',
-	},
-	maxHeight: {
-		height: 'calc(100% - 86px)',
-	},
-	noCallsign: {
-		position: 'absolute',
-		height: 'fit-content',
-		width: 'fit-content',
-		top: 0,
-		bottom: 0,
-		left: 0,
-		right: 0,
-		margin: 'auto',
-	}
+    container: {
+        height: '100%',
+    },
+    wrapper: {
+        height: '100%',
+    },
+    content: {
+        height: '97%',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+    },
+    maxHeight: {
+        height: 'calc(100% - 86px)',
+    },
+    noCallsign: {
+        position: 'absolute',
+        height: 'fit-content',
+        width: 'fit-content',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        margin: 'auto',
+    }
 }));
 
 export default () => {
-	const classes = useStyles();
-	const permission = useSelector((state) => state.app.permission);
+    const classes = useStyles();
+    const permission = useSelector((state) => state.app.permission);
 
-	return (
-		<div className={classes.container}>
-			<Grid container className={classes.maxHeight}>
-				<Grid item xs={12}>
-					<Titlebar />
-				</Grid>
-				<Grid item xs={3} className={classes.wrapper}>
-					<Navbar links={links(permission)} />
-				</Grid>
-				<Grid item xs={9} className={classes.wrapper}>
-					<div className={classes.content}>
-						<Switch>
-							<Route exact path="/" component={Dashboard} />
-							<Route exact path="/players" component={Players} />
-							<Route exact path="/disconnected-players" component={DisconnectedPlayers} />
-							<Route exact path="/current-vehicle" component={CurrentVehicle} />
-							<Route exact path="/player/:id" component={PlayerView} />
-							<Route exact path="/vehicles" component={Vehicles} />
-							<Route exact path="/players-characters" component={Characters} />
-							<Route exact path="/vehicle/:id" component={VehicleView} />
-							<Route exact path="/doorlocks" component={Doorlocks} />
-							<Route exact path="/doorlock/:id" component={DoorlockView} />
-							<Route component={Error} />
-						</Switch>
-					</div>
-				</Grid>
-			</Grid>
-		</div>
-	);
+    return (
+        <div className={classes.container}>
+            <Grid container className={classes.maxHeight}>
+                <Grid item xs={12}>
+                    <Titlebar />
+                </Grid>
+                <Grid item xs={3} className={classes.wrapper}>
+                    <Navbar links={links(permission)} />
+                </Grid>
+                <Grid item xs={9} className={classes.wrapper}>
+                    <div className={classes.content}>
+                        <Switch>
+                            <Route exact path="/" component={Dashboard} />
+                            <Route exact path="/players" component={Players} />
+                            <Route exact path="/disconnected-players" component={DisconnectedPlayers} />
+                            <Route exact path="/current-vehicle" component={CurrentVehicle} />
+                            <Route exact path="/player/:id" component={PlayerView} />
+                            <Route exact path="/vehicles" component={Vehicles} />
+                            <Route exact path="/players-characters" component={Characters} />
+                            <Route exact path="/vehicle/:id" component={VehicleView} />
+                            <Route exact path="/doorlocks" component={Doorlocks} />
+                            <Route exact path="/doorlock/:id" component={DoorlockView} />
+                            <Route exact path="/server-config" component={ServerConfig} />
+                            <Route exact path="/resources" component={Resources} />
+                            <Route exact path="/logs" component={Logs} />
+                            <Route exact path="/bans" component={Bans} />
+                            <Route exact path="/commands" component={Commands} />
+                            <Route component={Error} />
+                        </Switch>
+                    </div>
+                </Grid>
+            </Grid>
+        </div>
+    );
 };

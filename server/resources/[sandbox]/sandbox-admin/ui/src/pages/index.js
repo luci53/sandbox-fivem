@@ -15,6 +15,12 @@ import Characters from "./Characters";
 import Doorlocks from "./Doorlocks";
 import DoorlockView from "./View/Doorlock";
 
+import ServerConfig from "./ServerConfig";
+import Resources from "./Resources";
+import Logs from "./Logs";
+import Bans from "./Bans";
+import Commands from "./Commands";
+
 export {
   Dashboard,
   Players,
@@ -26,5 +32,10 @@ export {
   Characters,
   Doorlocks,
   DoorlockView,
+  ServerConfig,
+  Resources,
+  Logs,
+  Bans,
+  Commands,
   Error,
 };

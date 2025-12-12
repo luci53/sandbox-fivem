@@ -242,3 +242,35 @@ function CopyClipboard(txt)
         }
     })
 end
+
+RegisterNUICallback('GetServerConfig', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('GetServerConfig', data, cb)
+end)
+
+RegisterNUICallback('UpdateServerConfig', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('UpdateServerConfig', data, cb)
+end)
+
+RegisterNUICallback('GetResourceList', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('GetResourceList', data, cb)
+end)
+
+RegisterNUICallback('ResourceAction', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('ResourceAction', data, cb)
+end)
+
+RegisterNUICallback('GetServerLogs', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('GetServerLogs', data, cb)
+end)
+
+RegisterNUICallback('GetBanList', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('GetBanList', data, cb)
+end)
+
+RegisterNUICallback('UnbanPlayer', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('UnbanPlayer', data, cb)
+end)
+
+RegisterNUICallback('ExecuteCommand', function(data, cb)
+    exports["sandbox-base"]:ServerCallback('ExecuteCommand', data, cb)
+end)
